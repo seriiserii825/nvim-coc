@@ -44,3 +44,6 @@ let @v='^vt hl"myovardump("mpA;^'
 
 " delete to up
 let @u='Vggx'
+
+" markdown site update
+let @u='€üL?#:nohlh9jV9ky9joopkdd€üHy$€üLv$hpI## jj0fxjjjjjjjr '
