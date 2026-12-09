@@ -45,5 +45,24 @@ let @v='^vt hl"myovardump("mpA;^'
 " delete to up
 let @u='Vggx'
 
-" markdown site update
-let @u='€üL?#:nohlh9jV9ky9joopkdd€üHy$€üLv$hpI## jj0fxjjjjjjjr '
+" markdown site update: cursor on URL in left split, block to copy in right split
+function! SiteUpdateBlock() abort
+  let l:line = getline('.')
+  let l:url = matchstr(l:line, 'https\?://\S\+')
+  if empty(l:url) | let l:url = trim(l:line) | endif
+  wincmd l
+  let l:start = search('^#', 'bcW')
+  if l:start == 0 | echoerr 'site update: no heading above cursor' | return | endif
+  let l:next = search('^#', 'nW')
+  let l:end = l:next > 0 ? l:next - 1 : line('$')
+  while l:end > l:start && getline(l:end) =~ '^\s*$' | let l:end -= 1 | endwhile
+  let l:body = map(getline(l:start + 1, l:end), {_, v -> substitute(v, '\[x\]', '[ ]', '')})
+  call append(l:end, ['', '## ' . l:url] + l:body)
+  call cursor(l:end + 2, 1)
+endfunction
+" set on VimEnter: shada restores registers after config load and would override it
+let @u = ":call SiteUpdateBlock()\<CR>"
+augroup SiteUpdateMacro
+  autocmd!
+  autocmd VimEnter * let @u = ":call SiteUpdateBlock()\<CR>"
+augroup END
