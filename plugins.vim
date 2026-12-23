@@ -111,6 +111,7 @@ Plug 'honza/vim-snippets'
 " Plug 'plasticboy/vim-markdown'
 " Plug 'gabrielelana/vim-markdown'
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && npx --yes yarn install' }
+Plug 'MeanderingProgrammer/render-markdown.nvim'
 
 " Plug 'gorillamoe/AutoRemoteSync.nvim'
 

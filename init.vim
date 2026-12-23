@@ -81,6 +81,7 @@ source $HOME/.config/nvim/modules/colorize.vim
 "Terminal
 source $HOME/.config/nvim/modules/floaterm.vim
 source $HOME/.config/nvim/modules/markdown-preview.vim
+source $HOME/.config/nvim/modules/render-markdown.vim
 
 "Snippets
 source $HOME/.config/nvim/modules/ulti-snippets.vim
